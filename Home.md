@@ -131,3 +131,28 @@ Las ventajas de la programación reactiva son:
 **Slick**: Slick es una biblioteca de bases de datos moderna que facilita el trabajo con bases de datos relacionales en Scala. Proporciona una interfaz funcional para SQL y permite a los desarrolladores escribir consultas de bases de datos componibles y con seguridad de tipos. Con Slick, puede escribir las consultas de su base de datos en Scala y traducirlas automáticamente a SQL. También brinda soporte para varios sistemas de bases de datos, incluidos MySQL, PostgreSQL y SQLite.
 
 **Scalaz**: Scalaz es una biblioteca que proporciona construcciones de programación funcional para Scala. Proporciona una amplia gama de abstracciones de programación funcional, incluidas mónadas, funtores aplicativos y monoides. Scalaz es una gran biblioteca para desarrolladores que desean escribir código funcional y componible en Scala. También proporciona un conjunto de abstracciones de alto nivel para trabajar con código concurrente y paralelo.
+
+**FRAMEWORKS EN JAVASCRIPT**
+
+**Angular**: Gestado por Google, Angular es uno de los frameworks de JS más potentes y la mejor opción cuando se pretende originar sitios web de una sola página con elementos interactivos. Entre sus funcionalidades destaca la posibilidad de actualización en tiempo real desde diferentes dispositivos. Es decir, cualquier diseño se cambia de manera simultánea en la web y en la aplicación.
+
+Angular aporta todo lo necesario para adquirir un buen conocimiento de arquitectura por componentes y es una herramienta muy importante a nivel laboral. Una de sus principales ventajas es que una vez dominado, es más sencillo aprender otros frameworks, algo que no sucede a la inversa. Por eso, es una herramienta básica para los desarrolladores.
+
+**Node JS**: La característica principal de Node JS es que no se ejecuta en el navegador, sino en el lado del servidor y tiene como finalidad construir fácilmente aplicaciones escalables. Es el framework ideal para crear apps que vayan a tener un tráfico muy elevado en tiempo real.
+
+Las aplicaciones web de Netflix, PayPal o Uber han empleado Node en su desarrollo.
+
+**Meteor**: Se suele usar en la generación de aplicaciones web en tiempo real y posee una estructura basada en eventos. Este framework se sitúa entre la base de datos y la interfaz del usuario, sincronizando una parte con la otra. Meteor es gratuito, de código abierto y facilita la creación rápida de prototipos.
+
+Esta es solamente una pequeña muestra de la multitud de frameworks JavaScript que los desarrolladores web tienen a su alcance para mejorar la seguridad, eficiencia y productividad de sus trabajos. Es importante estar familiarizado con el uso de estas herramientas y mantenerse actualizado sobre las nuevas que vayan saliendo, ya que son requisitos fundamentales para trabajar como Full Stack Developer de manera competente.
+
+**FRAMEWORKS EN PYTHON**
+
+**Django**: Este framework web ha sido durante años el más popular para trabajar con Python. Como dice en su web, Django es una herramienta para “perfeccionistas con plazos de entrega ajustados”. Su comunidad es muy grande y activa, y cuenta con una gran cantidad de documentación de acceso gratuito. Está creado para que su manejo sea fácil y rápido, y consta de un sistema de templates y una interfaz de administración muy potentes. Ofrece formularios model-based, utiliza un ORM para asignar objetos a tablas de bases de datos y su código facilita la portabilidad entre diferentes tipos de bases de datos.
+
+**Pyramid**: Las características principales de este framework de Python son la sencillez, la rapidez y la flexibilidad. En su instalación se pueden elegir los módulos que estarán activos dentro del framework, lo cual nos permite personalizarlo según de las necesidades que tengamos en cada proyecto. Su uso está recomendado para inicios rápidos, desarrollo de aplicaciones web grandes, desarrolladores que trabajan en proyectos con API o para prototipar un concepto. La comunidad en torno a Pyramid está creciendo mucho y podemos encontrar gran variedad de documentación para su manejo, lo que nos puede ayudar en su aprendizaje.
+
+**Flask**: Flask se ha convertido en un framework simple y ágil. Es un micro-framework, un único archivo, un grupo de módulos. En vez de partir de un esqueleto o estructura, se parte de una página en blanco y está formado por componentes que se pueden intercambiar. Aunque no ofrece grandes funcionalidades, hay extensiones para agregar ORM, validación de formularios o manejo de carga. A veces esta herramienta puede resultar desesperante porque se pierde mucho tiempo decidiendo sobre aspectos poco relevantes como la base de datos o la estructura de carpetas; pero puede serle útil a aquellas personas que estén aprendiendo a programar, preocupadas por escribir un código elegante o en proyectos de API REST.
+
+## 6. Operadores
+
