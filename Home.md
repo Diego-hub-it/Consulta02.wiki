@@ -103,3 +103,31 @@ Las ventajas de la programación reactiva son:
 * Falta de soporte: Debido a que la programación reactiva es relativamente nueva, todavía hay una falta de soporte en comparación con otras formas de programación más establecidas. Esto significa que los desarrolladores pueden tener dificultades para encontrar una amplia gama de documentación y recursos útiles si necesitan ayuda para construir aplicaciones con programación reactiva.
 
 ## 5. Frameworks reactivos
+
+**FRAMEWORKS EN JAVA**
+
+**Spring**: Spring es conocido por su amplia gama de características y módulos que facilitan el desarrollo de aplicaciones Java empresariales. Algunas de sus características más destacadas incluyen:
+
+* Gestión de dependencias: Spring proporciona un contenedor de inversión de control (IoC) que facilita la gestión de dependencias entre los componentes de la aplicación. Esto promueve la modularidad y la reutilización de código.
+
+* Seguridad integrada: Ofrece un sólido conjunto de herramientas para la implementación de medidas de seguridad, como autenticación y autorización, en las aplicaciones.
+
+* Amplia integración: Spring se integra sin problemas con una variedad de tecnologías y frameworks, lo que lo hace adecuado para proyectos diversificados.
+
+* Facilita la creación de aplicaciones empresariales: Spring Boot, una extensión de Spring, agiliza aún más el desarrollo al proporcionar configuraciones predeterminadas y plantillas para proyectos.
+
+**Hibernate**: Hibernate es un framework Java ampliamente utilizado para el mapeo objeto-relacional (ORM) que simplifica la interacción entre las aplicaciones Java y las bases de datos relacionales. Sus características notables incluyen:
+
+* Mapeo Objeto-Relacional (ORM): Hibernate permite a los desarrolladores trabajar con objetos Java en lugar de escribir consultas SQL directamente, lo que simplifica enormemente la interacción con bases de datos relacionales.
+
+* Abstracción de bases de datos: Proporciona una capa de abstracción sobre la base de datos, lo que significa que los desarrolladores pueden interactuar con las bases de datos de una manera más orientada a objetos.
+
+* Portabilidad entre sistemas de gestión de bases de datos: También es compatible con varios sistemas de gestión de bases de datos, lo que facilita la portabilidad de las aplicaciones entre diferentes bases de datos.
+
+**FRAMEWORKS EN SCALA**
+
+**Akka**: Akka es una biblioteca para crear aplicaciones altamente concurrentes y escalables. Proporciona un modelo de actor para gestionar la concurrencia y escalabilidad de aplicaciones. El modelo de actor de Akka permite a los desarrolladores escribir aplicaciones concurrentes y paralelas de una manera limpia e intuitiva. Con Akka, puede crear sistemas escalables y tolerantes a fallas dividiendo su aplicación en actores más pequeños que se comunican entre sí a través de mensajes.
+
+**Slick**: Slick es una biblioteca de bases de datos moderna que facilita el trabajo con bases de datos relacionales en Scala. Proporciona una interfaz funcional para SQL y permite a los desarrolladores escribir consultas de bases de datos componibles y con seguridad de tipos. Con Slick, puede escribir las consultas de su base de datos en Scala y traducirlas automáticamente a SQL. También brinda soporte para varios sistemas de bases de datos, incluidos MySQL, PostgreSQL y SQLite.
+
+**Scalaz**: Scalaz es una biblioteca que proporciona construcciones de programación funcional para Scala. Proporciona una amplia gama de abstracciones de programación funcional, incluidas mónadas, funtores aplicativos y monoides. Scalaz es una gran biblioteca para desarrolladores que desean escribir código funcional y componible en Scala. También proporciona un conjunto de abstracciones de alto nivel para trabajar con código concurrente y paralelo.
