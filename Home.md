@@ -226,3 +226,110 @@ These built-in sinks are available from akka.stream.scaladsl.Sink :
 | Sink | last | Se materializa en un futuro que se completará con el último valor emitido cuando se complete la transmisión. |
 | Sink | lastOption | Materializar un Future[Option[T]] que se completa con el último valor emitido envuelto en Some cuando se completa la secuencia. |
 | Sink | lazyCompletionStageSink | Difiere la creación y materialización de un Sink hasta que exista un primer elemento. |
+| Sink | lazyFutureSink | Difiere la creación y materialización de un Sink hasta que exista un primer elemento. |
+| Sink | lazyInitAsync | Obsoleto por Sink.lazyFutureSink |
+| Sink | lazySink | Difiere la creación y materialización de un Sink hasta que exista un primer elemento. |
+| Sink | never | Siempre la contrapresión, nunca cancele y nunca consuma ningún elemento de la corriente. |
+| Sink | onComplete | Invoca una devolución de llamada cuando la transmisión se haya completado o haya fallado. |
+| Sink | preMaterialize | Materializa este Sink, devolviendo inmediatamente (1) su valor materializado y (2) un nuevo Sink que puede consumir elementos "into" el prematerializado. |
+| Sink | queue | Materialice un SinkQueue que pueda extraerse para activar la demanda a través del receptor. |
+| Sink | reduce | Apply a reduction function on the incoming elements and pass the result to the next invocation. |
+| Sink | seq | Recopile los valores emitidos desde la secuencia en una colección. |
+| Sink | setup | Aplazar la creación de un Sink hasta su materialización y acceder a ActorMaterializer y Attributes |
+| Sink | takeLast | Recopile los últimos n valores emitidos por la secuencia en una colección. |
+
+**ADDITIONAL SINK AND SOURCE CONVERTERS**
+
+Las fuentes y receptores para la integración con java.io.InputStream y java.io.OutputStream se pueden encontrar en StreamConverters. Como bloquean API, las implementaciones de estos operadores se ejecutan en un despachador separado configurado a través de akka.stream.blocking-io-dispatcher.
+
+_Warning_
+
+Tenga en cuenta que asInputStream y asOutputStream materializan InputStream y OutputStream respectivamente como implementación de API de bloqueo. Bloquearán el hilo hasta que los datos estén disponibles desde arriba. Debido a la naturaleza del bloqueo, estos objetos no se pueden utilizar en la sección mapMaterializeValue ya que provoca un bloqueo en el proceso de materialización de la secuencia. Por ejemplo, el siguiente fragmento incluirá una excepción de tiempo de espera:
+
+`...
+.toMat(StreamConverters.asInputStream().mapMaterializedValue { inputStream =>
+        inputStream.read()  // this could block forever
+        ...
+}).run()`
+
+|                  | Operators | Descripcion |
+|------------------|-----------|-------------|
+| StreamConverters | asInputStream | Cree un sumidero que se materialice en un InputStream que se pueda leer para activar la demanda a través del sumidero. |
+| StreamConverters | asJavaStream | Cree un receptor que se materialice en Java 8 Stream que se pueda ejecutar para activar la demanda a través del receptor. |
+| StreamConverters | asOutputStream | Cree una fuente que se materialice en un OutputStream. |
+| StreamConverters | fromInputStream | Crear una fuente que envuelva un InputStream. |
+| StreamConverters | fromJavaStream | Cree una fuente que incluya un java.util.stream.Stream de Java 8. |
+| StreamConverters | fromOutputStream | Cree un receptor que envuelva un OutputStream. |
+| StreamConverters | javaCollector | Cree un sumidero que se materialice en un futuro que se completará con el resultado de las operaciones de transformación y reducción de Java 8 Collector. |
+| StreamConverters | javaCollectorParallelUnordered | Cree un sumidero que se materialice en un futuro que se completará con el resultado de las operaciones de transformación y reducción de Java 8 Collector. |
+
+**FILE IO SINKS AND SOURCES**
+
+Las fuentes y receptores para leer y escribir archivos se pueden encontrar en FileIO.
+
+|        | Operators | Descripcion |
+| ------ |-----------|-------------|
+| FileIO | fromFile | Emite el contenido de un archivo. |
+| FileIO | fromPath | Emite el contenido de un archivo desde la ruta indicada. |
+| FileIO | toFile | Cree un receptor que escribirá los ByteString entrantes en un archivo determinado. |
+| FileIO | toPath | Cree un receptor que escribirá los ByteString entrantes en una ruta de archivo determinada. |
+
+**SIMPLE OPERATORS**
+
+Estos operadores pueden transformar la tasa de elementos entrantes, ya que hay operadores que emiten múltiples elementos para una sola entrada (por ejemplo, mapConcat) o consumen múltiples elementos antes de emitir una salida (por ejemplo, filter). Sin embargo, estas transformaciones de tasas se basan en datos, es decir, son los elementos entrantes los que definen cómo se ve afectada la tasa. Esto contrasta con los operadores independientes que pueden cambiar su comportamiento de procesamiento dependiendo de si reciben o no contrapresión del flujo descendente.
+
+|      | Operators | Descripcion |
+|------|-----------|-------------|
+| Flow | asFlowWithContext | Extrae datos de contexto de los elementos de un flujo para que puedan convertirse en un FlowWithContext que pueda propagar ese contexto por elemento a lo largo de una secuencia. |
+| Source/Flow | collect | Aplique una función parcial a cada elemento entrante; si la función parcial está definida para un valor, el valor devuelto se pasa en sentido descendente. |
+| Source/Flow | colletType | Transforme este flujo probando el tipo de cada uno de los elementos en los que el elemento es una instancia del tipo proporcionado a medida que pasan por este paso de procesamiento. |
+| Flow | completionStageFlow | Transmite los elementos a través del flujo futuro dado una vez que se completa con éxito. |
+| Flow | contramap | Transforme este flujo aplicando una función a cada elemento ascendente entrante antes de pasar al flujo. |
+| Source/Flow | detach | Separe la demanda ascendente de la demanda descendente sin separar las tasas de flujo. |
+| Source/Flow | drop | Suelte n elementos y luego pase cualquier elemento posterior en sentido descendente. |
+| Source/Flow | dropWhile | Elimine elementos siempre que una función de predicado devuelva verdadero para el elemento |
+| Source/Flow | filter | Filtra los elementos entrantes usando un predicado. |
+| Source/Flow | filterNot | Filtra los elementos entrantes usando un predicado. |
+| Flow | flattenOptional | Recopile el valor de Opcional de todos los elementos que pasan por este flujo, se filtra el Opcional vacío. |
+| Source/Flow | fold | Comience con el valor actual cero y luego aplique el valor actual y el siguiente a la función dada. Cuando se completa el flujo ascendente, el valor actual se emite en sentido descendente. |
+| Source/Flow | foldAsync | Es como doblar pero recibe una función que da como resultado un Futuro para el siguiente valor. |
+| Source/Flow | fromMaterializer | Aplazar la creación de una Fuente/Flujo hasta su materialización y acceder al Materializador y Atributos |
+| Flow | futureFlow | Transmite los elementos a través del flujo futuro dado una vez que se completa con éxito. |
+| Source/Flow | grouped | Acumule eventos entrantes hasta que se haya acumulado la cantidad especificada de elementos y luego pase la colección de elementos en sentido descendente. |
+| Source/Flow | groupedWeighted | Acumule eventos entrantes hasta que el peso combinado de los elementos sea mayor o igual al peso mínimo y luego pase la colección de elementos aguas abajo. |
+| Source/Flow | intersperse | Flujo intercalado con el elemento proporcionado similar a List.mkString. |
+| Flow | lazyCopletionStageFlow | Difiere la creación y materialización de un Flujo hasta que exista un primer elemento. |
+| Flow | lazyFlow | Difiere la creación y materialización de un Flujo hasta que exista un primer elemento. |
+| Flow | lazyFutureFlow | Difiere la creación y materialización de un Flujo hasta que exista un primer elemento. |
+| Flow | lazyIntAsync | Obsoleto por Flow.lazyFutureFlow en combinación con prefixAndTail. |
+| Source/Flow | limit | Limite el número de elementos desde aguas arriba hasta el número máximo dado. |
+| Source/Flow | limitWeighted | Limitar el peso total de los elementos entrantes. |
+| Source/Flow | log | Registre los elementos que fluyen a través de la secuencia, así como la finalización y los errores. |
+| Source/Flow | logWithMarker | Registre los elementos que fluyen a través de la secuencia, así como la finalización y los errores. |
+| Source/Flow | map | Transforme cada elemento en la secuencia llamando a una función de mapeo con él y pasando el valor devuelto en sentido descendente.|
+| Source/Flow | mapConcat | Transforme cada elemento en cero o más elementos que se pasan individualmente aguas abajo. |
+| Source/Flow | mapWithResource | Mapee elementos con la ayuda de un recurso que se puede abrir, transformar cada elemento (de forma de bloqueo) y cerrar. |
+| Source/Flow | preMaterialize | Materializa este Gráfico, devolviendo inmediatamente (1) su valor materializado y (2) un nuevo Gráfico prematerializado.|
+| Source/Flow | reduce | Comience con el primer elemento y luego aplique el valor actual y el siguiente a la función dada; cuando se completa en sentido ascendente, el valor actual se emite en sentido descendente. |
+| Source/Flow | scan | Emite su valor actual, que comienza en cero, y luego aplica el valor actual y el siguiente a la función dada, emitiendo el siguiente valor actual. |
+| Source/Flow | scanAsync | Es como scan, pero recibe una función que da como resultado un futuro para el siguiente valor. |
+| Source/Flow | setup | Aplazar la creación de una Source/Flow hasta su materialización y acceder al Materializador y Atributos. |
+| Source/Flow | sliding | Proporcione una ventana deslizante sobre la corriente entrante y pase las ventanas como grupos de elementos corriente abajo. |
+| Source/Flow | statefulMap | Transforma cada elemento de la corriente con la ayuda de un estado. |
+| Source/Flow | statefulMapConcat | Transform each element into zero or more elements that are individually passed downstream. |
+| Source/Flow | take | Pase n elementos entrantes aguas abajo y luego complete |
+| Source/Flow | takeWhile | Pase elementos en sentido descendente siempre que una función de predicado devuelva verdadero y luego se complete. |
+| Source/Flow | throttle | Limite el rendimiento a un número específico de elementos por unidad de tiempo, o un costo total específico por unidad de tiempo, donde se debe proporcionar una función para calcular el costo individual de cada elemento. |
+
+**FLOW OPERATORS COMPOSED OF SINKS AND SOURCES**
+
+|      | Operator | Descripcion |
+|------|----------|-------------|
+| Flow | fromSinkAndSource | Crea un flujo a partir de un receptor y una fuente donde la entrada del flujo se enviará al receptor y la salida del flujo provendrá de la fuente. |
+| Flow | fromSinkAndSourceCoupled | Permite la terminación del acoplamiento (cancelación, finalización, error) de Sumideros y Fuentes mientras se crea un Flujo entre ellos. |
+
+**ASYNCHRONOUS OPERATORS**
+
+Estos operadores encapsulan un cálculo asincrónico, manejando adecuadamente la contrapresión y al mismo tiempo cuidando la operación asincrónica (generalmente manejando la finalización de un Future).
+
+|
