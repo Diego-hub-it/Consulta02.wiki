@@ -156,3 +156,73 @@ Esta es solamente una pequeña muestra de la multitud de frameworks JavaScript q
 
 ## 6. Operadores
 
+**SOURCE OPERATORS**
+
+Estas fuentes integradas están disponibles en akka.stream.scaladsl.Source:
+
+|        | Operator            | Descripcion |
+|--------|---------------------|-------------|
+| Source | asSourceWithContext |Extrae datos de contexto de los elementos de una Fuente para que puedan convertirse en un SourceWithContext que pueda propagar ese contexto por elemento a lo largo de una secuencia. |
+ Source | asSubscriber | Integración con Reactive Streams, se materializa en un Suscriber. | 
+ Source | combine | Combine varias fuentes, utilizando una estrategia determinada, como fusionar o concat, en una sola fuente. |
+ Source | completionStage | Envíe el valor único de CompletionStage cuando se complete y haya demanda. |
+ Source | completionStageSource | Transmite los elementos de una fuente asincrónica una vez que se completa el operador de finalización proporcionado. |
+ Source | cycle | Iterador de flujo en forma cíclica. |
+ Source | empty | Complete de inmediato sin emitir ningún elemento. |
+ Source | failed | Falla directamente con una excepción especificada por el usuario. |
+ Source | apply | Transmita los valores de un inmutable.Seq. |
+ Source | fromCompletionStage | Obsoleto por Source.completionStage. |
+ Source | fromFuture | Obsoleto por Source.future. |
+ Source | fromFutureSource | Obsoleto por Source.futureSource. |
+ Source | fromIterator | Transmita los valores desde un iterador, solicitando el siguiente valor cuando haya demanda. |
+ Source | fromJavaStream | Transmita los valores desde una secuencia Java 8, solicitando el siguiente valor cuando haya demanda. |
+ Source | fromPublisher | Integración con Reactive Streams, suscríbete a un Publisher. |
+ Source | fromSourceCompletionStage | Desaprobado por Source.completionStageSource. |
+ Source | future | Enviar el valor único del Futuro cuando se complete y haya demanda. |
+ Source | futureSource | Transmite los elementos de la fuente futura dada una vez que se completa con éxito. |
+ Source | lazily | Obsoleto por Source.lazySource |
+ Source | lazilyAsync |Obsoleto por Source.lazyFutureSource |
+ Source | lazyCompletionStage | Pospone la creación de un futuro de fuente de un solo elemento hasta que haya demanda. |
+ Source | lazyCompletionStageSource | Pospone la creación de una fuente futura hasta que haya demanda. |
+ Source | lazyFuture | Pospone la creación de un futuro de fuente de un solo elemento hasta que haya demanda. |
+ Source | lazyFutureSource | Difiere la creación y materialización de una Fuente hasta que haya demanda. |
+ Source | lazySingle | Pospone la creación de una fuente de un solo elemento hasta que haya demanda. |
+ Source | lazySource | Difiere la creación y materialización de una Source hasta que haya demanda. |
+ Source | maybe | Cree una fuente que emita una vez que la Promesa materializada se complete con un valor. |
+ Source | never | Nunca emitas ningún elemento, nunca completes y nunca falles. |
+ Source | queue | Materialice un BoundedSourceQueue o SourceQueue en el que se puedan insertar elementos para su emisión desde la fuente. |
+ Source | range | Emite cada número entero en un rango, con la opción de dar pasos mayores que 1. |
+ Source | repeat | Transmita un solo objeto repetidamente. |
+ Source | single | Transmita un solo objeto una vez. |
+ Source | tick | Una repetición periódica de un objeto arbitrario. |
+ Source | unfol | Transmita el resultado de una función siempre que devuelva Some. |
+ Source | unfolAsync | Al igual que desplegar, pero la función plegar devuelve un Future. | 
+ Source | unfoldResource | Envuelva cualquier recurso que se pueda abrir, consultar el siguiente elemento (de forma de bloqueo) y cerrar usando tres funciones distintas en una fuente. |
+ Source | unfolResourceAsync | Wrap any resource that can be opened, queried for next element and closed in an asynchronous way. |
+ Source | zipN | Combine los elementos de múltiples fuentes en una fuente de secuencias de valor. |
+ Source | zipWithN | Combine los elementos de múltiples secuencias en una secuencia de secuencias utilizando una función combinadora. |
+
+**SINK OPERATORS**
+
+These built-in sinks are available from akka.stream.scaladsl.Sink :
+
+|      | Operator | Descripcion |
+|------|----------|-------------|
+| Sink | asPublisher | La integración con Reactive Streams, se materializa en una org.reactivestreams.Publisher. |
+| Sink | cancelled | Cancelar inmediatamente la transmisión |
+| Sink | collect | Recopile todos los elementos de entrada usando Java Collector |
+| Sink | collection | Recopile todos los valores emitidos desde la secuencia en una colección. |
+| Sink | combine | Combine varios sumideros en uno usando una estrategia especificada por el usuario |
+| Sink | completionStageSink | Transmite los elementos al receptor futuro determinado una vez que se completa con éxito. |
+| Sink | fold | Doblar el elemento emitido con una función, donde cada invocación obtendrá el nuevo elemento y el resultado de la invocación de plegado anterior. |
+| Sink | foreach | Invocar un procedimiento determinado para cada elemento recibido. |
+| Sink | foreachAsync | Invoca un procedimiento determinado de forma asincrónica para cada elemento recibido. |
+| Sink | fromMaterializer | Aplazar la creación de un Sink hasta su materialización y acceder al Materializador y Atributos |
+| Sink | fromSubscriber | La integración con Reactive Streams envuelve un org.reactivestreams.Subscriber como un sumidero. |
+| Sink | futureSink | Transmite los elementos al receptor futuro determinado una vez que se completa con éxito. |
+| Sink | head | Se materializa en un Future que se completa con la llegada del primer valor, luego de esto se cancela el flujo. |
+| Sink | headOption | Se materializa en Future[Option[T]] que se completa con el primer valor que llega envuelto en Some , o None si la secuencia se completa sin ningún elemento emitido. |
+| Sink | ignore | Consume todos los elementos pero los descarta. |
+| Sink | last | Se materializa en un futuro que se completará con el último valor emitido cuando se complete la transmisión. |
+| Sink | lastOption | Materializar un Future[Option[T]] que se completa con el último valor emitido envuelto en Some cuando se completa la secuencia. |
+| Sink | lazyCompletionStageSink | Difiere la creación y materialización de un Sink hasta que exista un primer elemento. |
