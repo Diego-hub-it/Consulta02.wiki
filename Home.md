@@ -332,4 +332,150 @@ Estos operadores pueden transformar la tasa de elementos entrantes, ya que hay o
 
 Estos operadores encapsulan un cálculo asincrónico, manejando adecuadamente la contrapresión y al mismo tiempo cuidando la operación asincrónica (generalmente manejando la finalización de un Future).
 
-|
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | mapAsync | Pasar elementos entrantes a una función que devuelve un resultado futuro. |
+| Source/Flow | mapAsynPartitioned | Pase los elementos entrantes a una función que extrae una clave de partición del elemento, luego a una función que devuelve un resultado Future, limitando el número de Futures incompletos por clave de partición. |
+| Surce/Flow | mapAsyncUnordered | Como mapAsync, pero los resultados futuros se transmiten en sentido descendente a medida que llegan, independientemente del orden de los elementos que los activaron. |
+
+**TIME DRIVEN OPERATORS**
+
+Estos operadores procesan elementos utilizando temporizadores, retrasando, soltando o agrupando elementos durante ciertos períodos de tiempo.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | delay | Retrasa cada elemento pasado con una duración específica. |
+| Source/Flow | delayWith | Retrasa cada elemento pasado con una duración que se pueda controlar dinámicamente. |
+| Source/Flow | dropWithin | Suelta elementos hasta que se haya agotado el tiempo de espera. |
+| Source/Flow | groupedWeightedWithin | Divida este flujo en grupos de elementos recibidos dentro de una ventana de tiempo, o limitados por el peso de los elementos, lo que suceda primero. |
+| Source/Flow | groupedWithin | Divida este flujo en grupos de elementos recibidos dentro de un período de tiempo, o limitado por la cantidad de elementos, lo que suceda primero. |
+| Source/Flow | initialDealy | Retrasa el elemento inicial durante la duración especificada. |
+| Source/Flow | takeWithin | Pase elementos en sentido descendente dentro de un tiempo de espera y luego complete. |
+
+**BACKPRESSURE AWARE OPERATORS**
+
+Estos operadores son conscientes de la contrapresión proporcionada por sus aguas abajo y pueden adaptar su comportamiento a esa señal.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | aggregateWithBoundary | Agregue y emita hasta que se cumpla la condición de límite personalizada. |
+| Source/Flow | batch | Permita un flujo descendente más lento pasando elementos entrantes y un resumen a una función agregada siempre que haya contrapresión y aún no se alcance una cantidad máxima de elementos por lotes. |
+| Source/Flow | batchWeighted | Permitir un flujo descendente más lento pasando elementos entrantes y un resumen a una función agregada siempre que haya contrapresión y aún no se alcance un peso máximo de elementos por lotes. |
+| Source/Flow | buffer | Permita eventos ascendentes temporalmente más rápidos almacenando en búfer elementos de tamaño. |
+| Source/Flow | conflate | Permita un flujo descendente más lento pasando elementos entrantes y un resumen a una función agregada siempre que haya contrapresión. |
+| Source/Flow | conflateWithSeed | Permita un flujo descendente más lento pasando elementos entrantes y un resumen a una función agregada siempre que haya contrapresión. |
+| Source/Flow | expand | Como extrapolar, pero no tiene el argumento inicial, y el iterador también se usa en lugar del elemento original, lo que permite reescribirlo y/o filtrarlo. |
+| Source/Flow | extrapolate | Permita un flujo descendente más rápido expandiendo el último elemento emitido a un iterador. |
+
+**NESTING AND FLATTENING OPERATORS**
+
+Estos operadores toman una secuencia y la convierten en una secuencia de secuencias (nesting) o toman una secuencia que contiene secuencias anidadas y las convierten en una secuencia de elementos (flattening).
+
+See the Substreams page for more detail and code samples.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | flatMapConcat | Transforme cada elemento de entrada en una Fuente cuyos elementos luego se aplanan en el flujo de salida mediante concatenación. |
+| Source/Flow | flatMapMerge | Transforme cada elemento de entrada en una Fuente cuyos elementos luego se aplanan en el flujo de salida mediante la fusión. |
+| Source/Flow | flatMapPrefix | Utilice los primeros n elementos de la secuencia para determinar cómo procesar el resto. |
+| Source/Flow | groupBy | Demultiplexa el flujo entrante en flujos de salida separados. |
+| Source/Flow | prefixAndTail | Tome hasta n elementos de la secuencia (menos de n solo si la secuencia ascendente se completa antes de emitir n elementos) y devuelve un par que contiene una secuencia estricta del elemento tomado y una secuencia que representa los elementos restantes. |
+| Source/Flow | splitAfter | End the current substream whenever a predicate returns true, starting a new substream for the next element. |
+| Source/Flow | splitWhen | Divida los elementos en una nueva subsecuencia cada vez que una función de predicado devuelva verdadero. |
+
+**Time aware operators**
+
+Esos operadores operan teniendo en cuenta el tiempo.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | backpressureTimeout | Si el tiempo entre la emisión de un elemento y la siguiente demanda descendente excede el tiempo de espera proporcionado, la secuencia falla con una TimeoutException. |
+| Source/Flow | completionTimeout | Si la finalización de la transmisión no ocurre hasta el tiempo de espera proporcionado, la transmisión falla con una TimeoutException. |
+| Source/Flow | idleTimeout | Si el tiempo entre dos elementos procesados ​​excede el tiempo de espera proporcionado, la transmisión falla con una TimeoutException. |
+| Source/Flow | initialTimeout | Si el primer elemento no ha pasado por estos operadores antes del tiempo de espera proporcionado, la secuencia falla con una TimeoutException. |
+| Source/Flow | keepAlive | Injects additional (configured) elements if upstream does not emit for a configured amount of time. |
+
+**FAN-IN OPERATORS**
+
+Estos operadores toman múltiples flujos como entrada y proporcionan una única salida que combina los elementos de todas las entradas de diferentes maneras.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+|             | MergeSequence | Fusionar una secuencia lineal dividida en múltiples fuentes. |
+| Source/Flow | concat | After completion of the original upstream the elements of the given source will be emitted. |
+| Source/Flow | concatAllLazy | Después de completar el flujo ascendente original, los elementos de las fuentes dadas se emitirán secuencialmente. |
+| Source/Flow | concatLazy | Una vez completada la corriente ascendente original, se emitirán los elementos de la fuente dada. |
+| Source/Flow | interleave | Emite una cantidad especificada de elementos de la fuente original, luego de la fuente proporcionada y se repite. |
+| Source/Flow | interleaveAll | Emite una cantidad especificada de elementos de la fuente original, luego de las fuentes proporcionadas y se repite. |
+| Source/Flow | merge | Fusionar múltiples fuentes. |
+| Source/Flow | mergeAll | Fusionar múltiples fuentes. |
+| Source/Flow | mergeLatest | Fusionar múltiples fuentes. |
+| Source/Flow | mergePreferred | Fusionar múltiples fuentes. |
+| Source/Flow | mergePrioritized | Fusionar múltiples fuentes. |
+| Source/Flow | mergePrioritizedN | Fusionar múltiples fuentes con prioridades. |
+| Source/Flow | mergeSorted | Fusionar múltiples fuentes. |
+| Source/Flow | orElse | Si la fuente primaria se completa sin emitir ningún elemento, se emiten los elementos de la fuente secundaria. |
+| Source/Flow | prepend | Antepone la fuente dada al flujo, consumiéndola hasta su finalización antes de que se consuma la fuente original. |
+| Source/Flow | prependLazy | Antepone la fuente dada al flujo, consumiéndola hasta su finalización antes de que se consuma la fuente original. |
+| Source/Flow | zip | Combina elementos de cada una de las múltiples fuentes en tuplas y pasa las tuplas en sentido descendente. |
+| Source/Flow | zipAll | Combina elementos de dos fuentes en tuplas que manejan la finalización temprana de cualquiera de las fuentes. |
+| Source/Flow | zipLastest | Combina elementos de cada una de las múltiples fuentes en tuplas y pasa las tuplas hacia abajo, seleccionando siempre el último elemento de cada una. |
+| Source/Flow | zipLastestWith | Combina elementos de múltiples fuentes a través de una función de combinación y pasa el valor devuelto en sentido descendente, seleccionando siempre el último elemento de cada uno. |
+| Source/Flow | zipWith | Combina elementos de múltiples fuentes a través de una función combinada y pasa el valor devuelto en sentido descendente. |
+| Source/Flow | zipWithIndex | Comprime elementos del flujo de corriente con sus índices. |
+
+**FAN-OUT OPERATORS**
+
+Estos tienen una entrada y múltiples salidas. Podrían enrutar los elementos entre diferentes salidas o emitir elementos en varias salidas al mismo tiempo.
+
+There is a number of fan-out operators for which currently no ‘fluent’ is API available. To use those you will have to use the Graph DSL. 
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+|             | Balance | Distribuya la transmisión en varias transmisiones. |
+|             | Broadcast | Emite cada elemento entrante cada una de las n salidas. |
+|             | Partition | Distribuya la transmisión en varias transmisiones. |
+|             | Unzip | Toma un flujo de tuplas de dos elementos y descomprime los dos elementos en dos flujos descendentes diferentes. |
+|             | UnzipWith | Divide cada elemento de entrada en múltiples aguas abajo usando una función |
+| Source/Flow | alsoTo | Adjunta el sumidero dado a este flujo, lo que significa que los elementos que pasan a través de este flujo también se enviarán al sumidero. |
+| Source/Flow | alsoToAll | Adjunta las Sources dadas a este Flow, lo que significa que los elementos que pasan por este Flujo también se enviarán a todos esos Sinks. |
+| Source/Flow |  diverTo | Cada elemento ascendente se desviará al sumidero dado o al consumidor descendente de acuerdo con la función de predicado aplicada al elemento. |
+| Source/Flow | wireTap | Adjunta el Fregadero dado a este Flujo como un grifo, es decir, los elementos que pasen también serán enviados al Fregadero del grifo, sin que este último afecte el flujo principal. |
+
+**WHATCHING STATUS OPERATORS**
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | monitor | Se materializa en un FlowMonitor que monitorea los mensajes que fluyen o completan los operadores. |
+| Source/Flow | watchTermination | Se materializa un Futuro que se completará con Hecho o Fallido dependiendo de si el upstream de los operadores ha sido completado o fallado. |
+
+**ACTOR INTEROP OPERATORS**
+
+Operadores destinados a la interoperabilidad entre Akka Streams y Actors:
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | actorRef | Materializar un ActorRef de la API de actores clásicos; enviarle mensajes los emitirá en la transmisión. |
+| Sink | actorRef | Envía los elementos del flujo a un ActorRef de la API de actores clásica. |
+| ActorSource | actorRef | Materializar un ActorRef[T] de la API de nuevos actores; enviarle mensajes los emitirá en la transmisión solo si son del mismo tipo que la transmisión. | 
+| ActorSink | actorRef | Envía los elementos de la secuencia al ActorRef[T] dado de la API de nuevos actores, sin considerar la contrapresión. |
+| Source | actorRefWithBackpressure | Materializar un ActorRef de la API de actores clásicos; enviarle mensajes los emitirá en la transmisión. La fuente acusa recibo después de emitir un mensaje, para proporcionar contrapresión por parte de la fuente. |
+| Sink | actorRefWithBackpressure | Envíe los elementos de la transmisión a un ActorRef (de la API de actores clásica) que luego debe acusar recibo después de completar un mensaje, para proporcionar contrapresión sobre el receptor. |
+| ActorSource | actorRefWithBackpressure | Materializar un ActorRef[T] de la API de nuevos actores; enviarle mensajes los emitirá en la transmisión. La fuente acusa recibo después de emitir un mensaje, para proporcionar contrapresión por parte de la fuente. |
+| ActorSink | actorRefWithBackpressure | Envía los elementos del flujo al ActorRef[T] dado de la API de nuevos actores con contrapresión, para poder señalar la demanda cuando el actor está listo para recibir más elementos. |
+| Source/Flow | ask | Utilice el "Ask Pattern" para enviar un mensaje de solicitud-respuesta al actor de referencia de destino (de la API de actores clásica). |
+| ActorFlow | ask | Utilice el "Ask Pattern" para enviar cada elemento de la transmisión como una pregunta al actor objetivo (de la API de los nuevos actores) y espere una respuesta que se emitirá en sentido descendente. |
+| ActorFlow | askWithContext | Utilice el "Ask Pattern" para enviar cada elemento de la secuencia (sin el contexto) como una pregunta al actor objetivo (de la API de los nuevos actores) y espere una respuesta que se emitirá en sentido descendente. |
+| ActorFlow | askWithStatus | Utilice el "Ask Pattern" para enviar cada elemento de la secuencia como una solicitud al actor objetivo (de la API de los nuevos actores) y espere una respuesta de tipo StatusReply[T] donde la T se desenvolverá y se emitirá en sentido descendente. |
+| ActorFlow | askWithStatusAndContext | Utilice el "Patrón de pregunta" para enviar cada elemento de la secuencia (sin el contexto) como una solicitud al actor objetivo (de la API de los nuevos actores) y espere una respuesta de tipo StatusReply[T] donde la T se desenvolverá y se emitirá en sentido descendente. | 
+| PubSub | sink | Un receptor que publicará los mensajes emitidos en un Topic |
+| PubSub | source | Una fuente que se suscribirá a un Topic y transmitirá mensajes publicados sobre el tema. |
+| Source/Flow | watch | Observe un ActorRef específico y señale una falla en sentido descendente una vez que el actor termine. |
+
+**COMPRESSION OPERATORS**
+
+Operadores de flujo para (des) comprimir.
+
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Compression | 
