@@ -500,3 +500,4 @@ Operadores de flujo para (des) comprimir.
 | RetryFlow | withBackoff | Envuelva el flujo dado y vuelva a intentar elementos individuales en esa secuencia con un retroceso exponencial. Una función de decisión prueba cada elemento emitido y puede devolver un nuevo elemento para enviarlo al flujo empaquetado para otro intento. |
 | RetryFlow | withBackoffAndContext | Envuelva el FlowWithContext dado y vuelva a intentar elementos individuales en esa secuencia con un retroceso exponencial. Una función de decisión prueba cada elemento emitido y puede devolver un nuevo elemento para enviarlo al flujo empaquetado para otro intento. |
 
+## 7. Ejemplo usando programacion reactiva
