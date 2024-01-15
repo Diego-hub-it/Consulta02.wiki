@@ -478,4 +478,25 @@ Operadores de flujo para (des) comprimir.
 
 |             | Operator | Descripcion |
 |-------------|----------|-------------|
-| Compression | 
+| Compression | deflate | Crea un flujo que desinfla y comprime un flujo de ByteStrings. |
+| Compression | gunzip | Crea un flujo que descomprime con gzip un flujo de ByteStrings. |
+| Compression | gzip | Crea un flujo que comprime con gzip un flujo de ByteStrings. |
+| Compression | inflate | Crea un flujo que desinfla y descomprime un flujo de ByteStrings. |
+
+**ERROR HANDLING**
+ 
+|             | Operator | Descripcion |
+|-------------|----------|-------------|
+| Source/Flow | mapError | Si bien es similar a la recuperación, estos operadores se pueden usar para transformar una señal de error en otra diferente sin registrarla como un error en el proceso. |
+| Source/Flow | onErrorComplete | Permite completar la transmisión cuando ocurre un error ascendente. |
+| Source/Flow | onFailuresWithBackoff | Envuelva la Source dada con una Source que la reiniciará cuando falle usando un retroceso exponencial. Tenga en cuenta que esta Source no se reiniciará al finalizar el flujo ajustado. |
+| RestartSource | onFailuresWithBackoff | Envuelva el flujo dado con un flujo que lo reiniciará cuando falle usando un retroceso exponencial. Tenga en cuenta que este flujo no se reiniciará al finalizar el flujo ajustado. |
+| Source/Flow | recover | Permitir el envío de un último elemento aguas abajo cuando se haya producido un fallo aguas arriba. |
+| Source/Flow | recorverWith | Permitir el cambio a una fuente alternativa cuando se produzca una falla en el sentido ascendente. |
+| Source/Flow | recorverWithRetries | RecoverWithRetries permite cambiar a una fuente alternativa en caso de falla del flujo. |
+| RestartSource | withBackoff | Envuelva la Fuente dada con una Fuente que la reiniciará cuando falle o se complete usando un retroceso exponencial. |
+| RestartFlow | withBackoff | Envuelva el flujo dado con un flujo que lo reiniciará cuando falle o se completará mediante un retroceso exponencial. |
+| RestartSink | withBackoff | Envuelva el Sink dado con un Sink que lo reiniciará cuando falle o lo completará usando un retroceso exponencial. |
+| RetryFlow | withBackoff | Envuelva el flujo dado y vuelva a intentar elementos individuales en esa secuencia con un retroceso exponencial. Una función de decisión prueba cada elemento emitido y puede devolver un nuevo elemento para enviarlo al flujo empaquetado para otro intento. |
+| RetryFlow | withBackoffAndContext | Envuelva el FlowWithContext dado y vuelva a intentar elementos individuales en esa secuencia con un retroceso exponencial. Una función de decisión prueba cada elemento emitido y puede devolver un nuevo elemento para enviarlo al flujo empaquetado para otro intento. |
+
