@@ -501,3 +501,17 @@ Operadores de flujo para (des) comprimir.
 | RetryFlow | withBackoffAndContext | Envuelva el FlowWithContext dado y vuelva a intentar elementos individuales en esa secuencia con un retroceso exponencial. Una función de decisión prueba cada elemento emitido y puede devolver un nuevo elemento para enviarlo al flujo empaquetado para otro intento. |
 
 ## 7. Ejemplo usando programacion reactiva
+
+## 8. Bibliografia
+
+* https://www.reactivemanifesto.org/es
+* https://profile.es/blog/que-es-la-programacion-reactiva-una-introduccion/
+* https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/que-es-el-patron-observer/
+* https://radiomichi.com/programacion-reactiva-ventajas-y-desventa/
+* https://openwebinars.net/blog/frameworks-java-para-un-desarrollo-eficiente/#:~:text=de%20software%20moderno!-,Qu%C3%A9%20es%20un%20framework%20Java,en%20este%20lenguaje%20de%20programaci%C3%B3n.
+* https://www.umatr.io/post/scala-frameworks-which-one-to-choose
+* https://www.unir.net/ingenieria/revista/frameworks-javascript/
+* https://profile.es/blog/mejores-frameworks-python/
+* https://doc.akka.io/docs/akka/current/stream/operators/index.html
+*https://decidesoluciones.es/programacion-reactivo-funcional-con-akka-y-scala-y-su-aplicacion-a-la-optimizacion-combinatoria/
+* https://doc.akka.io/docs/akka/current/stream/index.html
