@@ -502,6 +502,14 @@ Operadores de flujo para (des) comprimir.
 
 ## 7. Ejemplo usando programacion reactiva
 
+En el archivo build.sbt coloco las dependencias adecuadas con las que voy a trabajar:
+
+![image](https://github.com/Diego-hub-it/Consulta02/assets/116037421/03c2b9de-19fe-4caf-bee0-0b685c2a61ac)
+
+Luego implementamos el código que tiene la finalidad de leer un archivo .txt y pasarlo en mayúsculas a otro archivo del mismo:
+
+![image](https://github.com/Diego-hub-it/Consulta02/assets/116037421/5ee21384-5a21-4d81-a8cd-d3c35e5d8ead)
+
 ## 8. Bibliografia
 
 * https://www.reactivemanifesto.org/es
